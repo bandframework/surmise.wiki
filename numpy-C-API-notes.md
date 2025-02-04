@@ -13,6 +13,8 @@ Some numpy packaging details
 * Therefore, since Python 3.9 is the oldest currently supported Python and numpy 1.19 was the first numpy version to support Python 3.9, then all numpy versions >= 1.25 that support Python 3.9 will be backward compatible with all older numpy versions back to and including 1.19.
 * [Numpy docs](https://numpy.org/devdocs/dev/depending_on_numpy.html#understanding-numpy-s-versioning-and-api-abi-stability) explain that while numpy uses the [PEP440](https://peps.python.org/pep-0440/) `major.minor.bugfix` version scheme, the scheme is __not__ semantic versioning.
 * numpy has a [scheme](https://numpy.org/neps/nep-0023-backwards-compatibility.html#nep23) for managing when and how to break backward compatibility.
+* According to [numpy docs](https://numpy.org/doc/stable/dev/depending_on_numpy.html#runtime-dependency-version-ranges)
+> We recommend all packages depending on NumPy to follow the recommendations in [NEP 29](https://numpy.org/neps/nep-0029-deprecation_policy.html).
 * A change in major version will most likely imply ABI breakage.  They acknowledge that some ABI breakage might have occurred in the past for minor versions.
 * Minor versions can include changes to the interface including adding new features and removing deprecated code.  However, backwards-**in**compatible interface changes require the use of deprecation warnings in at least the two preceding releases.
 * [Numpy 2 docs](https://numpy.org/doc/stable/release/2.0.0-notes.html#highlights) indicate both API and ABI breakages.
