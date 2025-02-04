@@ -6,7 +6,7 @@ The following information is meant to be an informal collection of information a
 * [[Packaging-Requirements]]
 
 ## Procedures
-* Cythonizing `.pyx` files
+* [[Cythonizing-pyx-files]]
 * Official Release
 
 ## Scratchpad
