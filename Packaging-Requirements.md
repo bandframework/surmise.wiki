@@ -50,4 +50,4 @@ surmise packages built with the fixed build-time `numpy` version are compatible
 with the latest v2 `numpy` version as well as the oldest v1.Y version supported by
 surmise as expressed in `setup.py`.  If possible, tools such as dependabot shall
 be incorporated so that such tests are run every time a new `numpy` version is
-released.
+released.  This requirement is in accord with [numpy suggestions](https://numpy.org/devdocs/dev/depending_on_numpy.html#numpy-2-0-specific-advice).
