@@ -101,3 +101,29 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
     `pyproject.tmol` with that version matching the target version specified in
     the tox `cythonize` command
   * include the .c files in the version control repository.
+
+Notes on building C extensions
+------------------------------
+* Following Cython docs, inform pip and build that the C code must be compiled
+  and integrated into the package using `setuptools` to configure the file as
+  an Extension.
+* To build surmise's C code into a module, we must include in `setup.py` a
+  means for the compiler/linker to find numpy headers.  This strongly suggests
+  that the build process is using and linking against the numpy C API's headers
+  and libraries.
+* On a Mac, I ran `otool -L` on the build `.so` file, however, and do not 
+  see a numpy library listed as an external dependence.  This suggests that
+  the module was linked statically against a numpy library.
+* All indications are that the setuptools Extension is constructing and using
+  a build system to compile and link the C code.  I do not see any means to 
+  influence how this build system is constructed apart from a few keywords
+  that allow developers to specify compiler/linker flags.  However, I would
+  prefer to avoid this unless I can know what compiler family is going to be
+  used.
+* I have not found any indication that the modules are guaranteed to be built
+  statically so that we know that we don't have to, for example, distribute with
+  a wheel the numpy library that we used to build the wheel (using delocate or
+  auditwheel for example).  To the contrary in compiler output, I recall seeing
+  `-dynamic` in the output.
+* [NEP29](https://docs.scipy.org/doc/scipy/dev/toolchain.html#nep29) specifies
+  compilers and versions.  Perhaps this can be a source of information.
