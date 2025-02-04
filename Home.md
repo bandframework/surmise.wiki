@@ -7,7 +7,7 @@ The following information is meant to be an informal collection of information a
 
 ## Procedures
 * [[Cythonizing pyx files]]
-* Official Release
+* [[Official Releases]]
 
 ## Scratchpad
 * [[Python packaging notes]]
