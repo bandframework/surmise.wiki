@@ -11,3 +11,4 @@ The following information is meant to be an informal collection of information a
 
 ## Scratchpad
 * [[Python packaging notes]]
+* [[numpy C API notes]]
