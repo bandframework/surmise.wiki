@@ -108,7 +108,7 @@ The following are based on information spread across many different web pages at
     system specification and automatic setting of version by `setuptools-scm`)
     and potentially distribute the package (e.g., building and testing wheels
     via `cibuildwheel`).
-* It is, therefore, important to match numpy version across these environments
+* It is important to match numpy version across these different environments
   without unnecessarily limiting a user's ability to flexibly choose a desired
   numpy version.  In particular, the numpy objects created by the compiled code,
   which are created in accord with the numpy version available at compile time,
@@ -118,8 +118,9 @@ The following are based on information spread across many different web pages at
   we have decided to
   * add a `cythonize` task to the tox interface with a fixed version of Cython
     specified as an external dependence so that developers can easily generate
-    .c files using the same pre-determined Cython version and a fixed version
-    of numpy that Cython should target for its code translation,
+    .c files and compile these for testing using the same pre-determined Cython
+    version and a fixed version of numpy that Cython should target for its code
+    translation,
   * specify a fixed version of numpy as a build system requirement in
     `pyproject.tmol` with that version matching the target version specified in
     the tox `cythonize` command
