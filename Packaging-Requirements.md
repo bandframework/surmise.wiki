@@ -6,8 +6,8 @@ including the possibility that some `.c` files be generated automatically by
 source distributions of the package.  In accord with `Cython` and `setuptools`
 suggestions, this requirement includes `.c` files generated automatically by
 Cython from `.pyx` case.  In such cases, the `.pyx` file shall also be included in
-the version control repository alongside the associated `.c` files.  SHOULD THE 
-`.pyx` FILES BE INCLUDED IN SOURCE DISTRIBUTIONS?
+the version control repository alongside the associated `.c` files and distributed
+as well.
 
 3. If surmise does include `.c` files, then the developers shall build, test, and 
 distribute via PyPI prebuilt binary wheels for current versions of Python for use 
