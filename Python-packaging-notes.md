@@ -1,36 +1,32 @@
 The following are based on information spread across many different web pages at the time of writing.  The contents here are, therefore, not guaranteed to be up-to-date.
 
-AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
-
 * Building a Python package can mean building prebuilt binary wheels or source
-  distributions with the `build` package.  It can also refer to installing the
-  package in editable/build mode via pip install (i.e., with the -e flag) or
-  using pip to install a package from a source distribution that requires 
-  compilation.
-* Beginning with XXX, it was decided that build processes should be carried out
-  in temporary build system environments that isolate the build process for the
-  user's other Python environments.
+  distributions with the `build` package.  It can also refer to, for example,
+  installing the package in editable/build mode via pip install (i.e., with the
+  -e flag).
+* Tools such as `build` build packages in temporary build system environments that
+  isolate the build process from the user's other Python environments.
 * Python packaging was initially tied to the use of `distutils` as a
-  build backend.  This included a tight coupling with the use of an executable
-  file `setup.py` to specify the structure and building of the package.  This
-  was acceptable because distutils was part of Python and therefore `setup.py`
+  build backend.  This included a tight coupling to the `setup.py` executable
+  file to specify the structure and building of the package.  This
+  was acceptable because `distutils` was part of Python and therefore `setup.py`
   could always be run to build a package without the need to setup a special
   build environment.
 * However, there are now many different build backends that a package could
-  use including setuptools.  `setup.py` originally allowed users to specify in
+  use including `setuptools`.  `setup.py` originally allowed users to specify in
   the file the package's external dependencies for setting up a special package
-  build environment (e.g., Cython must be installed).  This is not acceptable
+  build environment (e.g., `Cython` must be installed).  This is not acceptable
   since the tools involved in building a package would need to execute the
   `setup.py` file just to determine what dependencies are needed to run 
   `setup.py`.
 * One means to manage this and other difficulties was for pip to always
-  assume that setuptools is a dependency.  I believe that this was removed
+  assume that `setuptools` is a dependency.  I believe that this was removed
   recently as for several projects I have recently had to explicitly
-  include setuptools as a build requirement.
+  include `setuptools` as a build requirement.
 * [PEP518](https://peps.python.org/pep-0518/) was created and adopted to allow for a tool-agnostic standard for
   declaring in a `pyproject.toml` file the information needed to declare what
   build system is to be used and how to setup an isolated, temporary build
-  system environment.  Related to this, users no longer specify build system
+  system environment.  Related to this, users should no longer specify build system
   requirements in `setup.py` files.
 * According to [setuptools docs](https://setuptools.pypa.io/en/latest/userguide/quickstart.html#basic-use), 
 > When creating a Python package, you must provide a pyproject.toml file containing a build-system section
@@ -44,21 +40,35 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
   same type of information is not provided in both.  I have not found any
   information that explains which source of information is used if the
   same specifications are provided in both but with different values.
-* The use of Cython requires that all developers and users building the package
-  must have Cython installed in their build environment.  Therefore, a
-  nonstandard build system environment is required.  Hence, the use of
-  `pyproject.toml` for specifying at least the build system is required.
-* The [Cython docs](https://docs.cython.org/en/stable/src/quickstart/build.html#building-cython-code) suggest that packages that contain .pyx file use `setup.py` to
-  manage the extra steps required to build the package.  In this case, use of
-  both `pyproject.toml` and `setup.py` would be required.
-* The scheme that we have adopted for surmise is to use both but have a clear
-  role for each file so that these two mechanisms are mininal and decoupled.
-  * include in `setup.py` all information needed to specify the structure of the
-    package
-  * include in `pyproject.toml` all information needed to build (e.g., the build
-    system specification and automatic setting of version by `setuptools-scm`)
-    and potentially distribute the package (e.g., building and testing wheels
-    via `cibuildwheel`).
+* Surmise includes numpy as an external dependence due to its use in general
+  Python code.
+* Surmise uses the numpy C API in its .pyx file.  In particular, it creates
+  numpy objects and returns these.  Please see [[numpy C API notes]] for more info.
+* Due to the combined use of Cython and the numpy C API, there are three
+  different virtual environments involved in building/distributing/installing
+  surmise
+  * a developer environment for cythonizing .pyx files with respect to a target
+    numpy version (I do not know that a target numpy must be implicitly specified as part of the
+    Cythonization process.  However, I presently have to install in the venv a
+    numpy version that is compatible with the numpy version used to compile the C
+    code in order to get tests passing.),
+  * the build system environment that includes the numpy C interface
+    installation to link against when setuptools builds the compiled .c file
+    into a `.so` extension module
+  * a developer/user environment in which surmise is installed for use,
+    testing, or development and that includes numpy to satisfy the dependence of
+    the surmise python code including the use of the numpy objects created and
+    returned by the C code.
+* The use of a C extension that uses the numpy C interface requires that all
+  developers and users building the package must have numpy installed
+  in their build environment.  Therefore, a nonstandard build system environment
+  is required.  Hence, the use of `pyproject.toml` for specifying at least the
+  build system is not only ill-advised but unavoidable.
+* The [Cython docs](https://docs.cython.org/en/stable/src/quickstart/build.html#building-cython-code)
+  suggest that packages that contain .pyx file use `setup.py` to
+  manage the extra steps required to convert the .pyx file to .c and
+  build the package.  In this case, use of both `pyproject.toml` and `setup.py`
+  would be required.
 * Both [setuptools](https://setuptools.pypa.io/en/latest/userguide/ext_modules.html#distributing-extensions-compiled-with-cython) and [Cython](http://docs.cython.org/en/stable/src/userguide/source_files_and_compilation.html#distributing-cython-modules) suggest distributing the .c files generated by
   Cython and including these files in the version control system.  By doing
   this, developers making changes to the .pyx file are required to Cythonize
@@ -78,32 +88,26 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
   files to directly developed .c files in these scheme without users knowing.
 * One benefit of having only developers engage with Cython and including the .c
   files in the version control repository is that the developers are in control
-  of what version of Cython is used and all developers and users will use the
+  of what versions of Cython and numpy are used and all developers and users will use the
   same version of .c files that were tested by developers of the associated .pyx
   files.  This is good for both quality control as well as working toward
   reproducibility and maintainability.
-* Surmise includes numpy as an external dependence due to its use in general
-  Python code.
-* Surmise uses the numpy C API in its .pyx file.  In particular, it creates
-  numpy objects and returns these.  This implies that the .c file is linked
-  against the numpy C interface made available/found at build time.  The fact
-  that we need to provide in `setup.py` the location of the numpy installation's
-  header files emphasizes this.
-* Due to the combined use of Cython and the numpy C API, there are three
-  different virtual environments involved in building/distributing/installing
-  surmise
-  * a developer environment for cythonizing .pyx files with respect to a target
-    numpy version (I do not know that a target numpy must be implicitly specified as part of the
-    Cythonization process.  However, I presently have to install in the venv a
-    numpy version that is compatible with the numpy version used to compile the C
-    code in order to get tests passing.),
-  * the build system environment that includes the numpy C interface
-    installation to link against when setuptools builds the compiled .c file
-    `.so` extension modules
-  * a developer/user environment in which surmise is installed for use,
-    testing, or development and that includes numpy to satisfy the dependence of
-    the surmise python code including the use of the numpy objects created and
-    returned by the C code.
+* If the .c files are created manually by developers and included in the repo,
+  then `setup.py` does not need to use `Cython` to build the package.  Rather
+  it only builds in the C code as a standard C extension.  While C extensions
+  can be specified via `pyproject.toml`, the use of the numpy C interface
+  requires informing the Extension where to find the numpy headers.  Since
+  obtaining the location requires importing numpy and calling `get_include()`,
+  we must use `setup.py`.
+* The scheme that we have adopted for surmise is to use `pyproject.toml` 
+  and `setup.py` but have a clear
+  role for each file so that these two mechanisms are mininal and decoupled.
+  * include in `setup.py` all information needed to specify the structure of the
+    package
+  * include in `pyproject.toml` all information needed to build (e.g., the build
+    system specification and automatic setting of version by `setuptools-scm`)
+    and potentially distribute the package (e.g., building and testing wheels
+    via `cibuildwheel`).
 * It is, therefore, important to match numpy version across these environments
   without unnecessarily limiting a user's ability to flexibly choose a desired
   numpy version.  In particular, the numpy objects created by the compiled code,
@@ -154,5 +158,3 @@ Notes on building C extensions
   a wheel the numpy library that we used to build the wheel (using delocate or
   auditwheel for example).  To the contrary in compiler output, I recall seeing
   `-dynamic` in the output.
-* [NEP29](https://docs.scipy.org/doc/scipy/dev/toolchain.html#nep29) specifies
-  compilers and versions.  Perhaps this can be a source of information.
