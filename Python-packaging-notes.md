@@ -101,6 +101,16 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
     `pyproject.tmol` with that version matching the target version specified in
     the tox `cythonize` command
   * include the .c files in the version control repository.
+* According to [NEP29](https://numpy.org/neps/nep-0029-deprecation_policy.html),
+  numpy 1.24 could already be dropped and 1.25 could be dropping in the Summer of
+  2025.  So starting with >=1.25 support should be good.
+* While studying this issue, I ran into a numpy vs. setuptools installation
+  issue.  In particular, I couldn't install the software with numpy < 1.26 because
+  pip would try to install numpy before setuptools when it appears that setuptools
+  is needed by the numpy installation.  I suspect that setuptools was not listed
+  as a requirement for these older versions and, therefore, pip does not have the
+  full set of information needed to determine the installation order.
+  * This suggests that we should try supporting numpy >= 1.26 to start.
 
 Notes on building C extensions
 ------------------------------
