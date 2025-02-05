@@ -4,7 +4,9 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
 
 * Building a Python package can mean building prebuilt binary wheels or source
   distributions with the `build` package.  It can also refer to installing the
-  package in editable/build mode via pip install (i.e., with the -e flag).
+  package in editable/build mode via pip install (i.e., with the -e flag) or
+  using pip to install a package from a source distribution that requires 
+  compilation.
 * Beginning with XXX, it was decided that build processes should be carried out
   in temporary build system environments that isolate the build process for the
   user's other Python environments.
@@ -30,8 +32,18 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
   build system is to be used and how to setup an isolated, temporary build
   system environment.  Related to this, users no longer specify build system
   requirements in `setup.py` files.
+* According to [setuptools docs](https://setuptools.pypa.io/en/latest/userguide/quickstart.html#basic-use), 
+> When creating a Python package, you must provide a pyproject.toml file containing a build-system section
 * The `pyproject.toml` file allows for including all other information that is
-  needed to specify all other packaging aspects for basic packages.
+  needed to specify all other packaging aspects for basic packages.  However, 
+  packages can use other mechanisms such as `setup.py` and `setup.cfg` to express
+  other packaging information.  That said the [setuptools docs](https://setuptools.pypa.io/en/latest/userguide/quickstart.html#basic-use) state that
+> We also recommend users to expose as much as possible configuration in a more declarative way via the [pyproject.toml](https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html) or [setup.cfg](https://setuptools.pypa.io/en/latest/userguide/declarative_config.html), and keep the setup.py minimal with only the dynamic parts (or even omit it completely if applicable).
+* Both `pyproject.toml` and `setup.py` can contain the same packaging information.
+  As far as I have seen there is no automatic mechanism for ensuring that the
+  same type of information is not provided in both.  I have not found any
+  information that explains which source of information is used if the
+  same specifications are provided in both but with different values.
 * The use of Cython requires that all developers and users building the package
   must have Cython installed in their build environment.  Therefore, a
   nonstandard build system environment is required.  Hence, the use of
