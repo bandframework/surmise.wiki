@@ -5,20 +5,27 @@ AT PRESENT, THIS IS A WORK IN PROGRESS AND CONTENT MIGHT BE WRONG!
 * Building a Python package can mean building prebuilt binary wheels or source
   distributions with the `build` package.  It can also refer to installing the
   package in editable/build mode via pip install (i.e., with the -e flag).
-* There are many different build backends that a package could use including
-  setuptools.
 * Beginning with XXX, it was decided that build processes should be carried out
   in temporary build system environments that isolate the build process for the
   user's other Python environments.
-* Python packaging was initially tied strongly to the use of setuptools as a
-  build backend, this included a tight coupling with the use of `setup.py` to
-  specify the structure and building of the package.
-* `setup.py` originally allowed users to specify a package's external
-  dependencies for just the build phase.  This is not acceptable since the tools
-  involved in building a package would need to load a setuptools `setup.py` file
-  just to determine what backend to use and how to setup a build environment for
-  it.
-* PEP518 was created and adopted to allow for a tool-agnostic standard for
+* Python packaging was initially tied to the use of `distutils` as a
+  build backend.  This included a tight coupling with the use of an executable
+  file `setup.py` to specify the structure and building of the package.  This
+  was acceptable because distutils was part of Python and therefore `setup.py`
+  could always be run to build a package without the need to setup a special
+  build environment.
+* However, there are now many different build backends that a package could
+  use including setuptools.  `setup.py` originally allowed users to specify in
+  the file the package's external dependencies for setting up a special package
+  build environment (e.g., Cython must be installed).  This is not acceptable
+  since the tools involved in building a package would need to execute the
+  `setup.py` file just to determine what dependencies are needed to run 
+  `setup.py`.
+* One means to manage this and other difficulties was for pip to always
+  assume that setuptools is a dependency.  I believe that this was removed
+  recently as for several projects I have recently had to explicitly
+  include setuptools as a build requirement.
+* [PEP518](https://peps.python.org/pep-0518/) was created and adopted to allow for a tool-agnostic standard for
   declaring in a `pyproject.toml` file the information needed to declare what
   build system is to be used and how to setup an isolated, temporary build
   system environment.  Related to this, users no longer specify build system
