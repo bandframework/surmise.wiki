@@ -63,7 +63,7 @@ The following are based on information spread across many different web pages at
   developers and users building the package must have numpy installed
   in their build environment.  Therefore, a nonstandard build system environment
   is required.  Hence, the use of `pyproject.toml` for specifying at least the
-  build system is not only ill-advised but unavoidable.
+  build system is not only advised but unavoidable.
 * The [Cython docs](https://docs.cython.org/en/stable/src/quickstart/build.html#building-cython-code)
   suggest that packages that contain .pyx file use `setup.py` to
   manage the extra steps required to convert the .pyx file to .c and
@@ -159,3 +159,7 @@ Notes on building C extensions
   a wheel the numpy library that we used to build the wheel (using delocate or
   auditwheel for example).  To the contrary in compiler output, I recall seeing
   `-dynamic` in the output.
+* BAND members pointed out that the `scikit-build` tools have a
+  [simple example](https://github.com/scikit-build/scikit-build-sample-projects/tree/main/projects/hello-cython)
+  of how to build with Cython. It appears that they have a CMake layer for 
+  specifying the build and use `setuptools` under-the-hood.
