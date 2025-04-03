@@ -5,7 +5,7 @@ including the possibility that some `.c` files be generated automatically by
 2. All `.c` files shall be included in the version control repository and in
 source distributions of the package.  In accord with `Cython` and `setuptools`
 suggestions, this requirement includes `.c` files generated automatically by
-Cython from `.pyx` case.  In such cases, the `.pyx` file shall also be included in
+Cython from `.pyx`.  In such cases, the `.pyx` file shall also be included in
 the version control repository alongside the associated `.c` files and distributed
 as well.
 
@@ -32,8 +32,8 @@ building via `setuptools-scm`, building/testing prebuilt binary wheels via
 
 5. If `.c` files use `numpy`, then the package shall be designed so that developers
 are responsible for determining what single version of `Cython` all developers
-must use to generate `.c` files in the repository (if any) and what single version
-of the `numpy` is used both as a target for generation of any `.c` files from `.pyx`
+must use to generate `.c` files in the repository and what single version
+of `numpy` is used both as a target for generation of any `.c` files from `.pyx`
 files that use `numpy` as well as for linking the compiled C code to `numpy`.  The 
 `numpy` version shall be specified as the sole acceptable version of the `numpy`
 build requirement in the build system environment specification in
