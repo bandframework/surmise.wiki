@@ -7,5 +7,5 @@ TODO: How does this work with both the coverage and nocoverage tox tasks?
 * If necessary, merge into your feature branch the current `pyproject.toml` and `tox.ini` files from `main`.
 * Confirm that the two files have matching numpy versions and that this version is acceptable for your work.
 * From a system that has `tox` installed, run `tox -r -e cythonize` (optionally without `-r` if you understand what that means) and confirm creation/update of the associated `.c` file.
-* Runs tests that use the new .c file to confirm that the generated code is functioning.
+* Runs tests that use the new `.c` file to confirm that the generated code is functioning.
 * Commit functioning code and have this aspect of your work carefully reviewed and tested as part of your branch's PR.
