@@ -10,7 +10,7 @@ TODO: It seems like this should just be one part of a larger release procedure.
   version affects what versions of numpy can be installed by users/developers.
   Adjust the numpy version constraints in `setup.py` as needed.
 * Confirm that the numpy values in `pyproject.toml` and `tox.ini` are as
-  desired and match.  Regenerate and test .c files with Cython via `tox`.
+  desired and match.  Regenerate and test `.c` files with Cython via `tox`.
   Commit all changes after successful testing.
 * As part of PR review, reviewers confirm that all actions including the CI
   build wheel task are completing successfully.
