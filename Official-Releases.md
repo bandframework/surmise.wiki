@@ -1,5 +1,9 @@
 TODO: It seems like this should just be one part of a larger release procedure.
 
+Update README version number and year in citation bibentry.
+
+Update CHANGELOG with the most recent release notes.
+
 Determine current external dependence version info
 * [Python version support](https://devguide.python.org/versions)
 * [Numpy version support](https://numpy.org/neps/nep-0029-deprecation_policy.html#support-table)
