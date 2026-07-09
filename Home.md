@@ -4,6 +4,7 @@ The following information is meant to be an informal collection of information a
 
 ## Requirements
 * [[Packaging Requirements]]
+* [[External Sampler Requirements]]
 
 ## Procedures
 * [[Cythonizing pyx files]]
